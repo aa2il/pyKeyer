@@ -3201,6 +3201,16 @@ class GUI():
             # Send 'RR'
             self.Send_CW_Text('RR')
 
+        elif key in ['e','E'] and (alt or control):
+            
+            # Send 'EE' (dit dit)
+            self.Send_CW_Text('EE')
+
+        elif key in ['q','Q'] and (alt or control):
+            
+            # Send 'QRL?'
+            self.Send_CW_Text('QRL?')
+
         elif key in ['p','P'] and (alt or control):
 
             # Screen capture

@@ -95,7 +95,7 @@ class PARAMS:
         # Process command line args
         # Can add required=True to anything that is required
         arg_proc = argparse.ArgumentParser()
-        arg_proc.add_argument('-ss', action='store_true',
+        arg_proc.add_argument('-cwss', action='store_true',
                               help='ARRL Sweepstakes')
         arg_proc.add_argument('-naqp', action='store_true',
                               help='NAQP')
@@ -509,7 +509,7 @@ class PARAMS:
                 self.contest_name='NAQP-RTTY'
             else:
                 self.contest_name='NAQP-CW'
-        elif args.ss:
+        elif args.cwss:
             self.contest_name='ARRL-SS-CW'
         elif args.cqp:
             self.contest_name='CQP'
