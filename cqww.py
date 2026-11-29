@@ -75,7 +75,7 @@ class CQWW_KEYING(DEFAULT_KEYING):
         self.MY_CQ_ZONE = int( P.SETTINGS['MY_CQ_ZONE'] )
         self.all_zones=set([])
         self.all_dxccs=set([])
-        self.init_scoring()
+        self.P.SCORING.init_otf_scoring()
         
     # Routient to set macros for this contest
     def macros(self):

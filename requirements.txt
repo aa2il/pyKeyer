@@ -46,6 +46,9 @@ chardet
 pygame
 pytz
 
+# For memory debugging only
+matplotlib
+
 # As of python 3.13, this is no longer available
 # There is an older copy in the libs directory until I can find a replacement
 #telnetlib
