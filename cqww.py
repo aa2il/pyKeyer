@@ -7,7 +7,7 @@
 # For RTTY, also include STATE for domestic stations
 #
 # To Do - nothing urgent:
-#     - Put NAME in INFO box
+#     - Add OTF scoring
 #     - Enable SCP
 #
 ############################################################################################
