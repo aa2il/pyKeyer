@@ -31,6 +31,7 @@ else:
     import tkFont
     import tkMessageBox
 import random
+import queue
 
 import csv
 import pytz
@@ -121,6 +122,7 @@ class GUI():
         self.qsl_rcvd=tk.IntVar()
         self.txt=None
         self.fp_adif=None
+        self.update_queue = queue.Queue()
 
         # Over-ride default-font with custom settings
         # Not necesary but I'm leaving this code here fore later reference
@@ -186,8 +188,9 @@ class GUI():
             sys.exit(0)
 
         # Bind event handler for gui updates from other threads
-        self.root.bind("<<pushBigTxt>>", self.guiEventHandler) 
-            
+        #self.root.bind("<<pushBigTxt>>", self.guiEventHandler) 
+
+    """
     # Function to handle gui updates from non-main threads
     def guiEventHandler(self,evt):
         P=self.P
@@ -201,7 +204,8 @@ class GUI():
             #P.gui.txt.insert(END, evt.data)    # Doesnt work
             P.gui.txt.see(END)
             #P.gui.root.update_idletasks()
-
+    """
+    
     # Function to actually construct the gui
     def construct_gui(self):
         P=self.P
@@ -737,8 +741,33 @@ class GUI():
             cmd='wmctrl -r "'+self.PaddlingWin.win.title()+'" -t '+str(P.DESKTOP)
             os.system(cmd)
         print('CONSTRUCT GUI - And away we go!!!')
+        self.CheckQueue()
         P.MEM.take_snapshot()
 
+
+    # Function to poll update queue
+    def CheckQueue(self):
+
+        # Check the queue and service any GUI updates
+        try:
+            while True:
+                msg = self.update_queue.get_nowait()
+                print('CHECK QUEUE: msg=',msg)
+                if msg[0] == "PushBigText":
+                    self.txt.insert(END,msg[1])
+                    self.txt.see(END)
+                elif msg[0] == "Status":
+                    self.status_bar.setText(msg[1])
+        except queue.Empty:
+            pass
+        except:
+            error_trap('CHECK QUEUE: Problem checking queue')
+        
+        # Re-schedule to do it all over again in 1-second
+        self.root.update_idletasks()
+        self.root.update()
+        self.root.after(1*1000, self.CheckQueue)
+        
 
     # Callback to show or hide the upper text box
     def show_hide_txt2(self):

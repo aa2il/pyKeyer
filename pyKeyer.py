@@ -1,8 +1,5 @@
 #!/usr/bin/env -S uv run --script
 #
-#! /home/joea/miniconda3/envs/aa2il/bin/python -u
-#
-# NEW: /home/joea/miniconda3/envs/aa2il/bin/python -u
 # OLD: /usr/bin/python3 -u 
 ################################################################################
 #
@@ -12,8 +9,6 @@
 #    Main program for CW Keyer and server.
 #
 # TO DO:
-#    - Fix Tcl/Tk memory leak - use a queue instead of event_gen to
-#         update gui from non-main threads
 #    - Add a way to correct log on the fly
 #    - Check if FLLOG works with the keyer
 #

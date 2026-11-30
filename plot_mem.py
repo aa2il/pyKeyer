@@ -38,7 +38,7 @@ except:
     bm=[]
 
 try:
-    data,hdr=read_csv_file(fname2,FLAT_DATA=True,VERBOSITY=0)
+    data,hdr=read_csv_file(fname2,FLAT_DATA=True,COMMENT=':',VERBOSITY=0)
     print('\n',fname2,'\thdr=',hdr)
     #print('data=',data)
 
@@ -50,7 +50,7 @@ except:
     sdr=[]
 
 try:
-    data,hdr=read_csv_file(fname3,FLAT_DATA=True,VERBOSITY=0)
+    data,hdr=read_csv_file(fname3,FLAT_DATA=True,COMMENT=':',VERBOSITY=0)
     print('\n',fname3,'\thdr=',hdr)
     #print('data=',data)
 
@@ -62,7 +62,7 @@ except:
     keyer=[]
 
 try:
-    data,hdr=read_csv_file(fname4,FLAT_DATA=True,VERBOSITY=0)
+    data,hdr=read_csv_file(fname4,FLAT_DATA=True,COMMENT=':',VERBOSITY=0)
     print('\n',fname4,'\thdr=',hdr)
     #print('data=',data)
 

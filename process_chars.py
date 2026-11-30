@@ -135,11 +135,11 @@ def process_chars(P):
 
                             # Put it in the big text box also ...
                             if P.gui.txt:
-                                P.txtbuf=txt
-                                P.gui.root.event_generate("<<pushBigTxt>>",
-                                                          when="tail",
-                                                          state=123)
-                                # data=txt) Dosent work
+                                #P.txtbuf=txt
+                                #P.gui.root.event_generate("<<pushBigTxt>>",
+                                #                          when="tail",
+                                #                          state=123)
+                                P.gui.update_queue.put(['PushBigText',txt])
 
                             # ... and save a copy to disk
                             if '\n' in txt and True:
