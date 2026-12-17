@@ -1,7 +1,7 @@
 ############################################################################################
 #
 # ft_keypad.py - Rev 1.0
-# Copyright (C) 2021-5 by Joseph B. Attili, joe DOT aa2il AT gmail DOT com
+# Copyright (C) 2021-6 by Joseph B. Attili, joe DOT aa2il AT gmail DOT com
 #
 # Functions related to programming the Yaesu keypad
 #
@@ -23,10 +23,7 @@
 ############################################################################################
 
 import sys
-if sys.version_info[0]==3:
-    from tkinter import END
-else:
-    from Tkinter import END
+from tkinter import END
 
 ############################################################################################
 

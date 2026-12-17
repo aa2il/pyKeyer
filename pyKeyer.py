@@ -1,6 +1,4 @@
 #!/usr/bin/env -S uv run --script
-#
-# OLD: /usr/bin/python3 -u 
 ################################################################################
 #
 # pyKeyer.py - Rev 1.0
@@ -33,10 +31,7 @@ import practice
 from rig_io import socket_io 
 from rig_io import hamlibserver as rigctl
 import threading
-if sys.version_info[0]==3:
-    import queue
-else:
-    import Queue
+import queue
 from subprocess import call
 from gui import *
 from load_history import *
@@ -66,7 +61,6 @@ print("\nStarting pyKeyer v"+VERSION+" ...")
 P=PARAMS()
 print("P=")
 pprint(vars(P))
-#print('\nPython version=',sys.version_info)
 print('\n\tPython version=',sys.version_info[0],'.',
       sys.version_info[1],'.',sys.version_info[2],'\n')
     
@@ -223,10 +217,7 @@ if P.TEST_MODE:
     P.keyer.disable()           # Disable TX keying for debugging
 
 # We need a queue for sending messages to the keying thread
-if sys.version_info[0]==3:
-    P.q     = queue.Queue(maxsize=0)
-else:
-    P.q     = Queue.Queue(maxsize=0)
+P.q     = queue.Queue(maxsize=0)
 P.lock1 = threading.Lock()
 
 # Start a thread that controls keying of TX

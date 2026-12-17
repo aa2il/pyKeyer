@@ -227,7 +227,7 @@ class PARAMS:
                               help='Only use California Stations for Practice')
         arg_proc.add_argument("-wpm", help="Keyer Speed",type=int,default=25)
         arg_proc.add_argument("-farnsworth", help="Farnsworth Speed",type=int,default=None)
-        arg_proc.add_argument("-paddles", help="Paddle Speed",type=int,default=24)
+        arg_proc.add_argument("-paddles", help="Paddle Speed",type=int,default=25)
         arg_proc.add_argument('-adjust', action='store_true',
                               help='Adjust speed based on correct copy')
         arg_proc.add_argument('-scp', action='store_true',

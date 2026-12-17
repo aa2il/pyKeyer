@@ -22,12 +22,8 @@
 ############################################################################################
 
 import sys
-if sys.version_info[0]==3:
-    from tkinter import *
-    import tkinter.ttk as ttk
-else:
-    from Tkinter import *
-    import ttk
+from tkinter import *
+import tkinter.ttk as ttk
 from rig_io.socket_io import *
 from widgets_tk import *
 try:

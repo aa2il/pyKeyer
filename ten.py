@@ -100,7 +100,7 @@ class TEN_METER_KEYING(DEFAULT_KEYING):
         
         MACROS[4]     = {'Label' : '[MYCALL]'   , 'Text' : '[MYCALL] '}
         MACROS[4+12]  = {'Label' : 'His Call'  , 'Text' : '[CALL] '}
-        MACROS[5]     = {'Label' : 'S&P Reply' , 'Text' : 'TU 5NN [MYSTATE] '}
+        MACROS[5]     = {'Label' : 'S&P Reply' , 'Text' : 'MC 5NN [MYSTATE] '}
         MACROS[5+12]  = {'Label' : 'S&P Reply' , 'Text' : 'MC [NAME] 5NN [MYSTATE] '}
         MACROS[6]     = {'Label' : '? '        , 'Text' : '? '}
         MACROS[6+12]  = {'Label' : 'AGN?'      , 'Text' : 'AGN? '}
@@ -257,7 +257,8 @@ class TEN_METER_KEYING(DEFAULT_KEYING):
     # Hint insertion
     def insert_hint(self,h=None):
 
-        gui=self.P.gui
+        P=self.P
+        gui=P.gui
 
         if h==None:
             h = gui.hint.get()
@@ -272,15 +273,22 @@ class TEN_METER_KEYING(DEFAULT_KEYING):
         gui.qth.delete(0, END)
         gui.qth.insert(0,h[0])
 
-        if True:
-            gui.info.delete(0, END)
-            if self.NAME and len(self.NAME)>0:
-                if country:
-                    gui.info.insert(0,self.NAME+' - '+dx_station.country)
-                else:
-                    gui.info.insert(0,self.NAME)
-            elif country and len(country)>0:
-                gui.info.insert(0,dx_station.country)
+        gui.info.delete(0, END)
+        if self.NAME and len(self.NAME)>0:
+            cwops=None
+            if call in P.calls:
+                try:
+                    cwops = P.MASTER[call]['cwops']
+                except:
+                    pass
+            if cwops:
+                gui.info.insert(0,self.NAME+' - '+cwops)
+            elif country and country not in ['United States','Canada','Mexico']:
+                gui.info.insert(0,self.NAME+' - '+country)
+            else:
+                gui.info.insert(0,self.NAME)
+        elif country and len(country)>0:
+            gui.info.insert(0,dx_station.country)
         
     # On-the-fly scoring for intl dx contest
     def scoring_dx(self,qso):

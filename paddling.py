@@ -36,12 +36,8 @@
 
 import sys
 import os
-if sys.version_info[0]==3:
-    from tkinter import *
-    import tkinter.font
-else:
-    from Tkinter import *
-    import tkFont
+from tkinter import *
+import tkinter.font
 import time
 import random
 from nano_io import *
@@ -171,12 +167,8 @@ class PADDLING_GUI():
                                       KEEP_COMMENTS=False)
 
         # Load fonts we want to use
-        if sys.version_info[0]==3:
-            self.font1 = tkinter.font.Font(family="monospace",size=12,weight="bold")
-            self.font2 = tkinter.font.Font(family="monospace",size=28,weight="bold")
-        else:
-            self.font1 = tkFont.Font(family="monospace",size=12,weight="bold")
-            self.font2 = tkFont.Font(family="monospace",size=28,weight="bold")
+        self.font1 = tkinter.font.Font(family="monospace",size=12,weight="bold")
+        self.font2 = tkinter.font.Font(family="monospace",size=28,weight="bold")
 
         # Create pop-up windows for Settings and Keyer Control
         if self.STAND_ALONE:

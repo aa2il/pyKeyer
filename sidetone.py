@@ -27,10 +27,7 @@ from cw_keyer import morse
 import sys
 import time
 import threading
-if sys.version_info[0]==3:
-    import queue
-else:
-    import Queue
+import queue
 from sig_proc import ring_buffer2
 from audio_io import AudioIO,pgPLAYER    
 
@@ -57,10 +54,7 @@ class AUDIO_SIDETONE():
         P.osc=self.osc
         self.player=self.osc.player
 
-        if sys.version_info[0]==3:
-            self.q2     = queue.Queue(maxsize=0)
-        else:
-            self.q2     = Queue.Queue(maxsize=0)
+        self.q2     = queue.Queue(maxsize=0)
         P.q2=self.q2
 
         self.sidetone_exec = threading.Thread(target=self.sidetone_executive, args=(),\

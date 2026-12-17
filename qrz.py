@@ -28,7 +28,7 @@
 #########################################################################################
 #
 # qrz.py - Rev. 1.0
-# Copyright (C) 2021-5 by Joseph B. Attili, joe DOT aa2il AT gmail DOT com
+# Copyright (C) 2021-6 by Joseph B. Attili, joe DOT aa2il AT gmail DOT com
 #
 # Gui to display what we know about a call.
 #
@@ -48,14 +48,10 @@
 
 import sys
 import os
-if sys.version_info[0]==3:
-    from tkinter import *
-    import tkinter.font
-    import tkinter.ttk as ttk
-    from tkinter import simpledialog
-else:
-    from Tkinter import *
-    import tkFont
+from tkinter import *
+import tkinter.font
+import tkinter.ttk as ttk
+from tkinter import simpledialog
 import time
 from collections import OrderedDict
 from datetime import datetime, timezone, timedelta

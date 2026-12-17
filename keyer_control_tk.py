@@ -22,13 +22,9 @@
 ############################################################################################
 
 import sys
-if sys.version_info[0]==3:
-    from tkinter import *
-    import tkinter.ttk as ttk
-    import tkinter.messagebox
-else:
-    from Tkinter import *
-    import ttk
+from tkinter import *
+import tkinter.ttk as ttk
+import tkinter.messagebox
 from functools import partial
 from os import system
 from utilities import list_all_serial_devices,error_trap

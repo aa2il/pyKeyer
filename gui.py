@@ -19,19 +19,14 @@
 #
 ############################################################################################
 
-import sys
-import os
-if sys.version_info[0]==3:
-    from tkinter import *
-    import tkinter.font
-    import tkinter.messagebox
-    from tkinter import ttk
-else:
-    from Tkinter import *
-    import tkFont
-    import tkMessageBox
+import sys,os,re,json
+from tkinter import *
+import tkinter.font
+import tkinter.messagebox
+from tkinter import ttk
 import random
 import queue
+from pathlib import Path
 
 import csv
 import pytz
@@ -105,14 +100,10 @@ class GUI():
         # Create root window
         print("\nCreating GUI ...")
         self.root = Tk()
-        # width_size x height_size + x_position + y_position
-        if P.GEO==None:
-            geo='1200x400+250+250'
-        else:
-            #pyKeyer.py -geo 1500x400+0+240
-            geo=P.GEO
-        self.root.geometry(geo)
 
+        # Set/restore window geometry
+        self.restore_geometry(P.GEO)
+        
         # Init
         self.MODE = StringVar()
         self.MACRO_TXT = StringVar()
@@ -171,14 +162,9 @@ class GUI():
         # Special fonts for various widgets
         FAMILY='monospace'
         #FAMILY='DejaVu Sans Mono'
-        if sys.version_info[0]==3:
-            self.font1 = tkinter.font.Font(family=FAMILY,size=12,weight="bold")
-            self.font2 = tkinter.font.Font(family=FAMILY,size=28,weight="bold")
-            self.font3 = tkinter.font.Font(family=FAMILY,size=14) # ,weight="bold")
-        else:
-            self.font1 = tkFont.Font(family=FAMILY,size=12,weight="bold")
-            self.font2 = tkFont.Font(family=FAMILY,size=28,weight="bold")
-            self.font3 = tkFont.Font(family=FAMILY,size=14)   # ,weight="bold")
+        self.font1 = tkinter.font.Font(family=FAMILY,size=12,weight="bold")
+        self.font2 = tkinter.font.Font(family=FAMILY,size=28,weight="bold")
+        self.font3 = tkinter.font.Font(family=FAMILY,size=14) # ,weight="bold")
 
         if False:
             print('\nfamilies=',tkinter.font.families())
@@ -1643,7 +1629,7 @@ class GUI():
 
         # Vary the greeting for friends
         if '[HOWDY]' in txt:
-            GREETINGS=['FB','FB','TNX','GL']
+            GREETINGS=['HI','FB','TNX','GL']
             i = random.randint(0, len(GREETINGS)-1)
             txt = txt.replace('[HOWDY]',GREETINGS[i])
 
@@ -2326,14 +2312,12 @@ class GUI():
         # Make sure we really want to do this and didn't just fat-finger something
         msg='Really Quit?'
         lab="pyKeyer"
-        if sys.version_info[0]==3:
-            result=tkinter.messagebox.askyesno(lab,msg)
-        else:
-            result=tkMessageBox.askyesno(lab,msg)
+        result=tkinter.messagebox.askyesno(lab,msg)
         if not result:
             print('Quit Cancelled.')
             return
         
+        self.save_geometry()
         self.SaveState()
         self.fp_adif.close()
         self.fp_txt.close()
@@ -4108,4 +4092,92 @@ class GUI():
         self.info = Entry(toolbar,font=self.font1,selectbackground='lightgreen')
         self.info.pack(side=RIGHT, padx=2, pady=2)
         self.info.bind("<Key>", self.key_press )
+
+    #########################################################################################
+
+    def restore_geometry(self,geo=None):
+
+        root=self.root
+        print('geo=',geo)
+        
+        # Save config in ~/.config/AA2IL/pyKeyer.json
+        self.CONFIG_PATH = Path.home() / ".config" / "AA2IL" / "pyKeyer.json"
+        print('CONFIG_PATH=',self.CONFIG_PATH)
+
+        # Track the exact offset your window manager applies on startup
+        self.wm_offset_x = 0
+        self.wm_offset_y = 0
+    
+        if geo!=None:
+
+            # Geometry was specified on the command line
+            #pyKeyer.py -geo 1500x400+0+240
+            root.geometry(geo)
+            return
+
+        else:
+
+            # Nothing specified, try restoring from prior session
+            try:
+                if self.CONFIG_PATH.exists():
+                    data = json.loads(self.CONFIG_PATH.read_text())
+                    #print('data=',data)
+                    geometry = data.get("geometry")
+                    #print('geometry=',geometry)
+                    zoomed = data.get("zoomed", False)
+
+                    if geometry:
+                        root.geometry(geometry)
+                        
+                        # Force the window manager to map and position the window right now
+                        root.update()
+
+                        # Parse the X and Y we just requested from "WxH+X+Y"
+                        match = re.search(r"\+(-?\d+)\+(-?\d+)$", geometry)
+                        if match:
+                            requested_x = int(match.group(1))
+                            requested_y = int(match.group(2))
+
+                            # Measure the exact shift the window manager added
+                            self.wm_offset_x = root.winfo_x() - requested_x
+                            self.wm_offset_y = root.winfo_y() - requested_y
+
+                    if zoomed:
+                        root.update_idletasks()
+                        root.attributes("-zoomed", True)
+                    return
+                
+            except (json.JSONDecodeError, TclError) as e:
+                print(f"Could not restore window state: {e}")
+
+            # If we get here, there is no prior data so set window to something reasonable
+            # width_size x height_size + x_position + y_position
+            geo='1200x400+250+250'
+            root.geometry(geo)
+
+
+    # Saves current window geometry before destroying the window
+    def save_geometry(self):
+        root=self.root
+        
+        # Ensure pending layout/geometry updates are processed
+        root.update_idletasks()
+        zoomed = bool(root.attributes("-zoomed"))
+
+        # Calculate and subtract title bar / border offsets
+        width = root.winfo_width()
+        height = root.winfo_height()
+
+        calibrated_x = root.winfo_x() - self.wm_offset_x
+        calibrated_y = root.winfo_y() - self.wm_offset_y
+
+        adjusted_geometry = f"{width}x{height}+{calibrated_x}+{calibrated_y}"
+        data = {"geometry": adjusted_geometry, "zoomed": zoomed}
+        
+        self.CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            self.CONFIG_PATH.write_text(json.dumps(data, indent=2))
+        except OSError as e:
+            print(f"Failed to save geometry: {e}")
+
 

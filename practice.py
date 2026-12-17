@@ -26,11 +26,7 @@ import sys
 import time
 import random
 import glob 
-  
-if sys.version_info[0]==3:
-    from tkinter import END
-else:
-    from Tkinter import END
+from tkinter import END
 from load_history import *
 from sidetone import *
 
